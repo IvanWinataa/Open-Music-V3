@@ -25,8 +25,8 @@ class UploadHandler {
 
     const filename = await this._service.writeFile(cover, cover.hapi);
     
-    // 3. Ensure the path is correct. Usually 'upload' (singular) for the public folder route
-    const fileLocation = `http://${process.env.HOST}:${process.env.PORT}/upload/images/${filename}`;
+// Tambahkan huruf 's' pada 'uploads'
+    const fileLocation = `http://${config.app.host}:${config.app.port}/uploads/images/${filename}`;
 
     // 4. Call the service using the plural property name
     await this._albumsService.editAlbumCoverById(id, fileLocation);
