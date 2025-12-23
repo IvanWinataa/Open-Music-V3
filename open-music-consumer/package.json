@@ -1,0 +1,15 @@
+{
+  "name": "open-music-consumer",
+  "version": "1.0.0",
+  "description": "",
+  "main": "consumer.js",
+  "scripts": {
+    "start": "node src/consumer.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "dotenv": "^17.2.3",
+    "nodemailer": "^7.0.12",
+    "pg": "^8.16.3"
+  }
+}
