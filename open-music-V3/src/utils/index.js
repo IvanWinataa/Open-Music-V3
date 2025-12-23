@@ -2,14 +2,13 @@ const mapAlbumDBToModel = ({
   id,
   name,
   year,
-  cover_url,
+  cover, // UBAH DARI 'cover_url' MENJADI 'cover' (sesuai nama kolom di DB)
 }) => ({
   id,
   name,
   year: parseInt(year, 10),
-  coverUrl: cover_url || null,
+  coverUrl: cover || null, // Mapping nilai 'cover' ke 'coverUrl'
 });
-
 
 const mapSongDBToModel = ({
   id,

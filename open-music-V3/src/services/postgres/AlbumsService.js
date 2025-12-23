@@ -86,7 +86,7 @@ album.songs = songs;
     const query = {
       text: `
         UPDATE albums
-        SET cover_url = $1
+        SET cover = $1  
         WHERE id = $2
         RETURNING id
       `,
