@@ -1,9 +1,10 @@
-const config = require('../../utils/config');
+const config = require('../../utils/config'); //
 
 class UploadHandler {
-  constructor(service, albumService, validator) {
+  // 1. Receive 'albumsService' (plural)
+  constructor(service, albumsService, validator) {
     this._service = service;
-    this._albumService = albumService;
+    this._albumsService = albumsService; // 2. Assign to plural property
     this._validator = validator;
 
     this.postAlbumCoverHandler = this.postAlbumCoverHandler.bind(this);
@@ -23,9 +24,12 @@ class UploadHandler {
     this._validator.validateImageHeaders(cover.hapi.headers);
 
     const filename = await this._service.writeFile(cover, cover.hapi);
-    const fileLocation = `http://${process.env.HOST}:${process.env.PORT}/uploads/images/${filename}`;
+    
+    // 3. Ensure the path is correct. Usually 'upload' (singular) for the public folder route
+    const fileLocation = `http://${process.env.HOST}:${process.env.PORT}/upload/images/${filename}`;
 
-    await this._albumService.editAlbumCoverById(id, fileLocation);
+    // 4. Call the service using the plural property name
+    await this._albumsService.editAlbumCoverById(id, fileLocation);
 
     return h.response({
       status: 'success',
